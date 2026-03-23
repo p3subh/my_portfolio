@@ -1,0 +1,102 @@
+/* Custom background image override for the cloned portfolio skin. */
+.fixed.inset-0.-z-50.overflow-hidden[aria-hidden="true"] {
+  position: fixed;
+  /* background-image: url("/assets/custom-background.png") !important; */
+  background-position: center center !important;
+  background-size: cover !important;
+  background-repeat: no-repeat !important;
+}
+
+/* So the grid layer does not fully hide the uploaded image. */
+.fixed.inset-0.-z-50.overflow-hidden[aria-hidden="true"] > div:first-child {
+  opacity: 0.4;
+}
+
+/* Reduce profile photo zoom in the interactive hero card. */
+.pc-avatar-content .avatar {
+  width: 100% !important;
+  height: 100% !important;
+  bottom: 0 !important;
+  object-fit: cover !important;
+  object-position: center center !important;
+  filter: none !important;
+}
+
+/* Reduce zoom in the circular mini avatar as well. */
+.pc-mini-avatar img {
+  object-fit: cover !important;
+  object-position: center !important;
+  background: #101318;
+  filter: none !important;
+}
+
+/* Remove card filter/effect layers from the profile photo. */
+.pc-shine,
+.pc-glare {
+  display: none !important;
+}
+
+/* Remove text overlays from the profile card. */
+.pc-details {
+  display: none !important;
+}
+
+/* Keep bottom text; only hide handle/meta labels. */
+.pc-handle,
+.pc-meta {
+  display: none !important;
+}
+
+/* Increase the top "const developer" line font size. */
+#top > p.font-mono {
+  font-size: clamp(1.15rem, 2.2vw, 1.85rem) !important;
+  line-height: 1.45 !important;
+}
+
+/* Highlight only your name in the top code line. */
+#top > p.font-mono > span.text-gray-300 {
+  background: linear-gradient(90deg, #27cbcb, #26d868) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  font-weight: 700 !important;
+}
+
+/* Hero role line: typewriter cursor (matches subtitle typing feel). */
+@keyframes portfolio-role-cursor-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+#top > h2:first-of-type .portfolio-role-cursor {
+  display: inline-block;
+  margin-left: 0.06em;
+  color: #80978f;
+  font-weight: 300;
+  animation: portfolio-role-cursor-blink 1s step-end infinite;
+}
+
+/* --- Project section: keep images fully clear --- */
+/* Minified app uses blur + overlay layers on project card images.
+   Force images to render without blur/scale and hide overlay layers. */
+#projects img {
+  filter: none !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* Hide the dimming/gradient overlay layers used on top of project images. */
+#projects .absolute.inset-0.bg-linear-to-t {
+  opacity: 0 !important;
+}
+
+#projects .absolute.inset-0.bg-linear-to-r {
+  opacity: 0 !important;
+}
+
